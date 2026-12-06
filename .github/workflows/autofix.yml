@@ -2,6 +2,13 @@ name: autofix.ci
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".claude/**"
+      - ".agents/**"
+      - "skills/**"
   push:
     branches: ["main"]
 
@@ -17,6 +24,7 @@ env:
 
 jobs:
   autofix:
+    if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     name: Apply autofixes
     timeout-minutes: 20
     runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
