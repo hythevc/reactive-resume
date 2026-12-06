@@ -3,6 +3,7 @@ run-name: ${{ inputs.live_smoke && 'Deployment smoke test' || 'CI' }} · ${{ git
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - "**.md"
       - "docs/**"
@@ -31,7 +32,7 @@ env:
 jobs:
   test:
     name: Run ${{ matrix.suite == 'Unit' && 'unit' || 'browser' }} tests
-    if: (${{ !inputs.live_smoke }}) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    if: (!inputs.live_smoke) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     strategy:
       fail-fast: false
       matrix:
@@ -209,7 +210,7 @@ jobs:
 
   check-mobile-bundle:
     name: Check mobile Hermes bundle
-    if: (${{ !inputs.live_smoke }}) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    if: (!inputs.live_smoke) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
@@ -256,7 +257,7 @@ jobs:
 
   check-cloudflare:
     name: Check Cloudflare compatibility
-    if: (${{ !inputs.live_smoke }}) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    if: (!inputs.live_smoke) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 20
     services:
@@ -296,7 +297,7 @@ jobs:
 
   check-vercel:
     name: Check Vercel compatibility
-    if: (${{ !inputs.live_smoke }}) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    if: (!inputs.live_smoke) && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 20
     services:
